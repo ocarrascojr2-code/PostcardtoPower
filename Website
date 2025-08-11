@@ -1,0 +1,327 @@
+import React, { useState } from "react";
+
+// Postcards for Policy - Single-file React component (Tailwind CSS)
+// How to use:
+// 1) Drop this file into a React app that uses Tailwind CSS (e.g., Create React App + Tailwind, Next.js/Tailwind).
+// 2) Replace placeholder images, PDFs, and Google Form IDs with your real assets.
+// 3) This component is intentionally self-contained to serve as a landing page + simple admin features.
+
+export default function PostcardsForPolicySite() {
+  const [count, setCount] = useState(142); // example postcards sent
+  const [showPrintView, setShowPrintView] = useState(false);
+  const [openMenu, setOpenMenu] = useState(false);
+  const [email, setEmail] = useState("");
+  const [subscribed, setSubscribed] = useState(false);
+
+  const incrementCount = (n = 1) => setCount((c) => c + n);
+
+  function handleSubscribe(e) {
+    e.preventDefault();
+    if (!email) return;
+    // In production: POST to your backend or Mailchimp/Forms endpoint
+    setSubscribed(true);
+  }
+
+  function PrintableTemplates() {
+    return (
+      <div className="p-6 bg-white text-black rounded-lg shadow-md max-w-3xl mx-auto">
+        <h2 className="text-2xl font-semibold mb-4">Printable Postcard Templates</h2>
+        <p className="mb-4">Use your browser print dialog (File → Print) to print these on 4"x6" or 5"x7" cardstock.</p>
+
+        <div className="space-y-6">
+          {/* Template 1: Facts & Call to Action */}
+          <div className="border rounded-md p-4">
+            <div className="flex items-center justify-between mb-2">
+              <strong>Template 1 — Facts & Call to Action</strong>
+              <span className="text-sm italic">4x6</span>
+            </div>
+            <div className="bg-yellow-50 p-4 rounded">
+              <p>Dear [Representative Name],</p>
+              <p className="mt-2">Civil asset forfeiture in Texas allows the government to take property without a conviction. This undermines due process and property rights. Please support legislation that requires a criminal conviction before permanent seizure.</p>
+              <p className="mt-4">Sincerely,</p>
+              <p>— [Name, City, School]</p>
+            </div>
+          </div>
+
+          {/* Template 2: Personal Story */}
+          <div className="border rounded-md p-4">
+            <div className="flex items-center justify-between mb-2">
+              <strong>Template 2 — Personal Story Prompt</strong>
+              <span className="text-sm italic">4x6</span>
+            </div>
+            <div className="bg-yellow-50 p-4 rounded">
+              <p>Dear [Representative Name],</p>
+              <p className="mt-2">As a student in Texas, I care about fairness and justice. I believe no one should lose their property without being proven guilty in court. If it happened to someone in my family, we might not have the resources to fight back.</p>
+              <p className="mt-4">Please take action to reform civil asset forfeiture laws.</p>
+              <p className="mt-4">Sincerely,</p>
+              <p>— [Name, City, School]</p>
+            </div>
+          </div>
+
+          {/* Template 3: Open but Guided */}
+          <div className="border rounded-md p-4">
+            <div className="flex items-center justify-between mb-2">
+              <strong>Template 3 — Guided/Open</strong>
+              <span className="text-sm italic">5x7</span>
+            </div>
+            <div className="bg-yellow-50 p-4 rounded">
+              <p>Dear [Representative Name],</p>
+              <p className="mt-2">One of the most important responsibilities you have as my representative is protecting citizens’ rights. I am writing to ask you to consider reforming civil asset forfeiture in Texas because:</p>
+              <ul className="list-disc pl-6 mt-2">
+                <li>It can take property without a conviction.</li>
+                <li>Many people cannot afford legal battles to reclaim their property.</li>
+                <li>Reform would protect due process and property rights.</li>
+              </ul>
+              <p className="mt-4">Thank you for your service.</p>
+              <p className="mt-2">— [Name, City, School]</p>
+            </div>
+          </div>
+
+          <div className="flex gap-3 items-center">
+            <button
+              onClick={() => window.print()}
+              className="px-4 py-2 bg-blue-700 text-white rounded hover:bg-blue-800"
+            >
+              Print Templates
+            </button>
+            <button
+              onClick={() => { incrementCount(10); setShowPrintView(false); }}
+              className="px-4 py-2 border border-blue-700 text-blue-700 rounded hover:bg-blue-50"
+            >
+              Simulate Mailing +10
+            </button>
+            <span className="text-sm italic">Current sent: {count}</span>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-beige-50 to-white text-slate-900">
+      <header className="bg-white/90 backdrop-blur sticky top-0 z-30 shadow-sm">
+        <div className="max-w-5xl mx-auto p-4 flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-md bg-red-600 flex items-center justify-center text-white font-bold">★</div>
+            <div>
+              <h1 className="text-lg font-semibold">Postcards for Policy</h1>
+              <div className="text-xs text-slate-500">Youth-led civic action — Texas</div>
+            </div>
+          </div>
+
+          <nav className="hidden md:flex gap-6 items-center text-sm">
+            <a href="#how" className="hover:underline">How it Works</a>
+            <a href="#templates" className="hover:underline">Templates</a>
+            <a href="#events" className="hover:underline">Events</a>
+            <a href="#report" className="hover:underline">Report</a>
+            <a href="#contact" className="px-3 py-1 rounded bg-blue-700 text-white">Get Involved</a>
+          </nav>
+
+          <button
+            className="md:hidden px-3 py-2 border rounded"
+            onClick={() => setOpenMenu(!openMenu)}
+          >
+            {openMenu ? 'Close' : 'Menu'}
+          </button>
+        </div>
+
+        {openMenu && (
+          <div className="md:hidden px-4 pb-4">
+            <div className="flex flex-col gap-2">
+              <a href="#how">How it Works</a>
+              <a href="#templates">Templates</a>
+              <a href="#events">Events</a>
+              <a href="#report">Report</a>
+              <a href="#contact" className="font-semibold">Get Involved</a>
+            </div>
+          </div>
+        )}
+      </header>
+
+      <main className="max-w-5xl mx-auto p-6">
+        {/* Hero */}
+        <section className="grid md:grid-cols-2 gap-6 items-center py-8">
+          <div>
+            <h2 className="text-4xl font-extrabold leading-tight">Postcards for Policy</h2>
+            <p className="mt-4 text-lg text-slate-700">Empowering Texas students to make their voices heard—one postcard at a time. Start locally, grow statewide, and turn ink into impact.</p>
+
+            <div className="mt-6 flex gap-3">
+              <button
+                onClick={() => setShowPrintView(true)}
+                className="px-5 py-3 bg-blue-700 text-white rounded shadow hover:bg-blue-800"
+              >
+                Print Templates
+              </button>
+              <a href="#events" className="px-5 py-3 border rounded flex items-center gap-2">Join a Write Day</a>
+            </div>
+
+            <div className="mt-6 text-sm text-slate-600 flex items-center gap-4">
+              <div>📬 <strong>{count}</strong> postcards sent</div>
+              <div>📍 <strong>24</strong> schools participating</div>
+            </div>
+
+            <div className="mt-6 border-l-4 border-slate-200 pl-4 text-sm text-slate-600">
+              <div className="italic">First issue:</div>
+              <div className="mt-1">Civil asset forfeiture reform — requiring a criminal conviction before permanent property seizure.</div>
+            </div>
+          </div>
+
+          <div>
+            <div className="bg-white rounded-lg p-6 shadow">
+              <h3 className="font-semibold mb-2">Quick Start Pack</h3>
+              <ol className="list-decimal pl-5 text-sm space-y-2">
+                <li>Download or print the postcard templates.</li>
+                <li>Host a 30-minute Write Your Rep event on campus.</li>
+                <li>Collect and mail postcards together to your representatives.</li>
+                <li>Log your results on the form and share photos online.</li>
+              </ol>
+
+              <div className="mt-4 flex gap-2">
+                <a
+                  href="#templates"
+                  className="px-3 py-2 bg-red-600 text-white rounded"
+                >Templates</a>
+                <a href="#report" className="px-3 py-2 border rounded">View Report</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* How it works */}
+        <section id="how" className="py-8">
+          <h3 className="text-2xl font-semibold">How it works</h3>
+          <div className="mt-4 grid md:grid-cols-3 gap-4">
+            <div className="p-4 bg-white rounded shadow">
+              <h4 className="font-semibold">1. Learn</h4>
+              <p className="text-sm mt-2">Choose an issue and read a one-page briefing we provide.
+              </p>
+            </div>
+            <div className="p-4 bg-white rounded shadow">
+              <h4 className="font-semibold">2. Write</h4>
+              <p className="text-sm mt-2">Use the templates or write your own message; personal stories are powerful.</p>
+            </div>
+            <div className="p-4 bg-white rounded shadow">
+              <h4 className="font-semibold">3. Mail & Track</h4>
+              <p className="text-sm mt-2">Send in bulk or individually, then log the postcard to help build our statewide report.</p>
+            </div>
+          </div>
+        </section>
+
+        {/* Templates */}
+        <section id="templates" className="py-8">
+          <h3 className="text-2xl font-semibold">Templates & Printables</h3>
+          <p className="mt-2 text-sm text-slate-600">Ready-made postcard text you can print on 4"x6" cards or use as a script for a write day.</p>
+
+          <div className="mt-4">
+            <div className="grid md:grid-cols-2 gap-4">
+              <div className="p-4 bg-white rounded shadow">
+                <h5 className="font-semibold">Facts & Call to Action</h5>
+                <p className="mt-2 text-sm">Short, factual, and direct. Great for making a clear ask.</p>
+                <pre className="mt-3 p-3 bg-slate-50 rounded text-xs">Dear [Representative Name],\n\nCivil asset forfeiture in Texas allows the government to take property without a conviction. This undermines due process and property rights. Please support legislation that requires a criminal conviction before permanent seizure.\n\nSincerely,\n[Name, City, School]</pre>
+                <div className="mt-3 flex gap-2">
+                  <button onClick={() => setShowPrintView(true)} className="px-3 py-2 bg-blue-700 text-white rounded">Open Print View</button>
+                </div>
+              </div>
+
+              <div className="p-4 bg-white rounded shadow">
+                <h5 className="font-semibold">Personal Story</h5>
+                <p className="mt-2 text-sm">Encourage writers to share a short personal connection to the issue.</p>
+                <pre className="mt-3 p-3 bg-slate-50 rounded text-xs">Dear [Representative Name],\n\nAs a student in Texas, I care about fairness and justice...\n\nPlease take action to reform civil asset forfeiture laws.\n\nSincerely,\n[Name, City, School]</pre>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Events */}
+        <section id="events" className="py-8">
+          <h3 className="text-2xl font-semibold">Events & Write Days</h3>
+          <p className="mt-2 text-sm text-slate-600">Host a 30–60 minute write day: we'll give you talking points, templates, and a sign-in sheet.</p>
+
+          <div className="mt-4 grid md:grid-cols-2 gap-4">
+            <div className="p-4 bg-white rounded shadow">
+              <h4 className="font-semibold">Host a Write Day</h4>
+              <ol className="list-decimal pl-5 text-sm mt-2">
+                <li>Book a table in the commons or library.</li>
+                <li>Bring postcards, pens, a stamp box, and the script.</li>
+                <li>Collect names and mail together.</li>
+              </ol>
+            </div>
+
+            <div className="p-4 bg-white rounded shadow">
+              <h4 className="font-semibold">Request a Pack</h4>
+              <p className="text-sm mt-2">Fill out the form to request printed postcards and a mailing kit (coming soon).</p>
+              <form className="mt-3 flex flex-col gap-2" onSubmit={(e)=>{ e.preventDefault(); alert('Request submitted (placeholder)') }}>
+                <input className="border rounded p-2" placeholder="School / Organization" />
+                <input className="border rounded p-2" placeholder="Email" />
+                <button className="px-3 py-2 bg-red-600 text-white rounded">Request Pack</button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        {/* Report / Impact */}
+        <section id="report" className="py-8">
+          <h3 className="text-2xl font-semibold">Annual Youth Policy Report</h3>
+          <p className="mt-2 text-sm text-slate-600">We'll compile themes from postcards into a one-page report and distribute it to legislators and local media.</p>
+
+          <div className="mt-4 p-4 bg-white rounded shadow">
+            <p className="text-sm">Example: Top concerns this quarter — civil forfeiture reform, school mental health funding, urban sustainability.</p>
+            <div className="mt-4 flex gap-3">
+              <button className="px-3 py-2 bg-blue-700 text-white rounded">Download example report (PDF)</button>
+              <button className="px-3 py-2 border rounded">Request a copy</button>
+            </div>
+          </div>
+        </section>
+
+        {/* Contact / Sign-up */}
+        <section id="contact" className="py-8 mb-12">
+          <h3 className="text-2xl font-semibold">Get Involved</h3>
+          <div className="mt-4 grid md:grid-cols-2 gap-6">
+            <div className="p-4 bg-white rounded shadow">
+              <h4 className="font-semibold">Volunteer or Host</h4>
+              <p className="text-sm mt-2">Host a write day, donate supplies, or help with social media.</p>
+              <form onSubmit={handleSubscribe} className="mt-4 flex flex-col gap-2">
+                <input
+                  value={email}
+                  onChange={(e)=>setEmail(e.target.value)}
+                  className="border rounded p-2"
+                  placeholder="Your email"
+                />
+                <button className="px-3 py-2 bg-blue-700 text-white rounded">Subscribe / Volunteer</button>
+                {subscribed && <div className="text-sm text-green-600">Thanks — we'll be in touch!</div>}
+              </form>
+            </div>
+
+            <div className="p-4 bg-white rounded shadow">
+              <h4 className="font-semibold">Contact</h4>
+              <p className="text-sm mt-2">Email: <strong>hello@postcardsforpolicy.org</strong> (placeholder)</p>
+              <p className="text-sm mt-2">Social: <strong>@PostcardsForPolicy</strong> (Instagram / TikTok)</p>
+              <div className="mt-4 text-sm"><strong>Mailing tip:</strong> For bulk mailings, print a single address label per district and place postcards together in the same envelope or package.</div>
+            </div>
+          </div>
+        </section>
+
+        <footer className="py-8 text-sm text-slate-500">
+          <div className="max-w-5xl mx-auto text-center">© {new Date().getFullYear()} Postcards for Policy — A student-led civic initiative. Built by students; intended to be nonpartisan and educational.</div>
+        </footer>
+      </main>
+
+      {/* Print View Modal (simple) */}
+      {showPrintView && (
+        <div className="fixed inset-0 bg-black/40 flex items-start md:items-center justify-center p-6 z-40">
+          <div className="w-full max-w-4xl bg-slate-50 rounded shadow-lg p-6 overflow-auto" style={{maxHeight:'90vh'}}>
+            <div className="flex justify-between items-center mb-4">
+              <h4 className="text-lg font-semibold">Printable Templates</h4>
+              <div className="flex gap-2">
+                <button onClick={()=>{ setShowPrintView(false) }} className="px-3 py-1 border rounded">Close</button>
+                <button onClick={()=>window.print()} className="px-3 py-1 bg-blue-700 text-white rounded">Print</button>
+              </div>
+            </div>
+            <PrintableTemplates />
+          </div>
+        </div>
+      )}
+
+    </div>
+  );
+}
