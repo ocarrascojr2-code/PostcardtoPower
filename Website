@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-
 // Postcards for Policy - Single-file React component (Tailwind CSS)
 // How to use:
 // 1) Drop this file into a React app that uses Tailwind CSS (e.g., Create React App + Tailwind, Next.js/Tailwind).
@@ -12,22 +11,18 @@ export default function PostcardsForPolicySite() {
   const [openMenu, setOpenMenu] = useState(false);
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
-
   const incrementCount = (n = 1) => setCount((c) => c + n);
-
   function handleSubscribe(e) {
     e.preventDefault();
     if (!email) return;
     // In production: POST to your backend or Mailchimp/Forms endpoint
     setSubscribed(true);
   }
-
   function PrintableTemplates() {
     return (
       <div className="p-6 bg-white text-black rounded-lg shadow-md max-w-3xl mx-auto">
         <h2 className="text-2xl font-semibold mb-4">Printable Postcard Templates</h2>
         <p className="mb-4">Use your browser print dialog (File → Print) to print these on 4"x6" or 5"x7" cardstock.</p>
-
         <div className="space-y-6">
           {/* Template 1: Facts & Call to Action */}
           <div className="border rounded-md p-4">
@@ -42,7 +37,6 @@ export default function PostcardsForPolicySite() {
               <p>— [Name, City, School]</p>
             </div>
           </div>
-
           {/* Template 2: Personal Story */}
           <div className="border rounded-md p-4">
             <div className="flex items-center justify-between mb-2">
@@ -57,7 +51,6 @@ export default function PostcardsForPolicySite() {
               <p>— [Name, City, School]</p>
             </div>
           </div>
-
           {/* Template 3: Open but Guided */}
           <div className="border rounded-md p-4">
             <div className="flex items-center justify-between mb-2">
@@ -76,7 +69,6 @@ export default function PostcardsForPolicySite() {
               <p className="mt-2">— [Name, City, School]</p>
             </div>
           </div>
-
           <div className="flex gap-3 items-center">
             <button
               onClick={() => window.print()}
@@ -96,7 +88,6 @@ export default function PostcardsForPolicySite() {
       </div>
     );
   }
-
   return (
     <div className="min-h-screen bg-gradient-to-b from-beige-50 to-white text-slate-900">
       <header className="bg-white/90 backdrop-blur sticky top-0 z-30 shadow-sm">
@@ -108,7 +99,6 @@ export default function PostcardsForPolicySite() {
               <div className="text-xs text-slate-500">Youth-led civic action — Texas</div>
             </div>
           </div>
-
           <nav className="hidden md:flex gap-6 items-center text-sm">
             <a href="#how" className="hover:underline">How it Works</a>
             <a href="#templates" className="hover:underline">Templates</a>
@@ -116,7 +106,6 @@ export default function PostcardsForPolicySite() {
             <a href="#report" className="hover:underline">Report</a>
             <a href="#contact" className="px-3 py-1 rounded bg-blue-700 text-white">Get Involved</a>
           </nav>
-
           <button
             className="md:hidden px-3 py-2 border rounded"
             onClick={() => setOpenMenu(!openMenu)}
@@ -124,7 +113,6 @@ export default function PostcardsForPolicySite() {
             {openMenu ? 'Close' : 'Menu'}
           </button>
         </div>
-
         {openMenu && (
           <div className="md:hidden px-4 pb-4">
             <div className="flex flex-col gap-2">
@@ -137,14 +125,11 @@ export default function PostcardsForPolicySite() {
           </div>
         )}
       </header>
-
       <main className="max-w-5xl mx-auto p-6">
         {/* Hero */}
         <section className="grid md:grid-cols-2 gap-6 items-center py-8">
           <div>
             <h2 className="text-4xl font-extrabold leading-tight">Postcards for Policy</h2>
-            <p className="mt-4 text-lg text-slate-700">Empowering Texas students to make their voices heard—one postcard at a time. Start locally, grow statewide, and turn ink into impact.</p>
-
             <div className="mt-6 flex gap-3">
               <button
                 onClick={() => setShowPrintView(true)}
@@ -154,18 +139,15 @@ export default function PostcardsForPolicySite() {
               </button>
               <a href="#events" className="px-5 py-3 border rounded flex items-center gap-2">Join a Write Day</a>
             </div>
-
             <div className="mt-6 text-sm text-slate-600 flex items-center gap-4">
               <div>📬 <strong>{count}</strong> postcards sent</div>
               <div>📍 <strong>24</strong> schools participating</div>
             </div>
-
             <div className="mt-6 border-l-4 border-slate-200 pl-4 text-sm text-slate-600">
               <div className="italic">First issue:</div>
               <div className="mt-1">Civil asset forfeiture reform — requiring a criminal conviction before permanent property seizure.</div>
             </div>
           </div>
-
           <div>
             <div className="bg-white rounded-lg p-6 shadow">
               <h3 className="font-semibold mb-2">Quick Start Pack</h3>
@@ -175,7 +157,6 @@ export default function PostcardsForPolicySite() {
                 <li>Collect and mail postcards together to your representatives.</li>
                 <li>Log your results on the form and share photos online.</li>
               </ol>
-
               <div className="mt-4 flex gap-2">
                 <a
                   href="#templates"
@@ -186,7 +167,6 @@ export default function PostcardsForPolicySite() {
             </div>
           </div>
         </section>
-
         {/* How it works */}
         <section id="how" className="py-8">
           <h3 className="text-2xl font-semibold">How it works</h3>
@@ -206,12 +186,10 @@ export default function PostcardsForPolicySite() {
             </div>
           </div>
         </section>
-
         {/* Templates */}
         <section id="templates" className="py-8">
           <h3 className="text-2xl font-semibold">Templates & Printables</h3>
           <p className="mt-2 text-sm text-slate-600">Ready-made postcard text you can print on 4"x6" cards or use as a script for a write day.</p>
-
           <div className="mt-4">
             <div className="grid md:grid-cols-2 gap-4">
               <div className="p-4 bg-white rounded shadow">
@@ -231,12 +209,10 @@ export default function PostcardsForPolicySite() {
             </div>
           </div>
         </section>
-
         {/* Events */}
         <section id="events" className="py-8">
           <h3 className="text-2xl font-semibold">Events & Write Days</h3>
           <p className="mt-2 text-sm text-slate-600">Host a 30–60 minute write day: we'll give you talking points, templates, and a sign-in sheet.</p>
-
           <div className="mt-4 grid md:grid-cols-2 gap-4">
             <div className="p-4 bg-white rounded shadow">
               <h4 className="font-semibold">Host a Write Day</h4>
@@ -246,7 +222,6 @@ export default function PostcardsForPolicySite() {
                 <li>Collect names and mail together.</li>
               </ol>
             </div>
-
             <div className="p-4 bg-white rounded shadow">
               <h4 className="font-semibold">Request a Pack</h4>
               <p className="text-sm mt-2">Fill out the form to request printed postcards and a mailing kit (coming soon).</p>
@@ -258,12 +233,10 @@ export default function PostcardsForPolicySite() {
             </div>
           </div>
         </section>
-
         {/* Report / Impact */}
         <section id="report" className="py-8">
           <h3 className="text-2xl font-semibold">Annual Youth Policy Report</h3>
           <p className="mt-2 text-sm text-slate-600">We'll compile themes from postcards into a one-page report and distribute it to legislators and local media.</p>
-
           <div className="mt-4 p-4 bg-white rounded shadow">
             <p className="text-sm">Example: Top concerns this quarter — civil forfeiture reform, school mental health funding, urban sustainability.</p>
             <div className="mt-4 flex gap-3">
@@ -321,7 +294,6 @@ export default function PostcardsForPolicySite() {
           </div>
         </div>
       )}
-
     </div>
   );
 }
